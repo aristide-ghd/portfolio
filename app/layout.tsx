@@ -10,10 +10,9 @@ const inter = Inter({ subsets: ["latin"] })
 const _geistMono = Geist_Mono({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Alex Chen | Full Stack Developer",
+  title: "Aristide GBOHAIDA | Full Stack Developer",
   description:
-    "Professional portfolio of Alex Chen - Full Stack Developer specializing in building scalable web applications and elegant user experiences.",
-    generator: 'v0.app'
+    "Professional portfolio of Aristide GBOHAIDA - Full Stack Developer specializing in building scalable web applications and elegant user experiences.",
 }
 
 export const viewport: Viewport = {

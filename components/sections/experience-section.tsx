@@ -5,10 +5,7 @@ import { useLanguage } from "@/lib/language-context"
 import { AnimateOnScroll } from "@/components/animate-on-scroll"
 
 const techStacks = [
-  ["React", "Node.js", "AWS", "PostgreSQL"],
-  ["Vue.js", "Python", "Docker", "MongoDB"],
-  ["React", "TypeScript", "SCSS", "GraphQL"],
-  ["JavaScript", "PHP", "WordPress", "Git"],
+  ["React", "Node.js", "Express", "MongoDB", "Git"],
 ]
 
 export function ExperienceSection() {

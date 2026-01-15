@@ -55,14 +55,14 @@ export const translations = {
             "All-in-one shop management solution (Monorepo). Features an analytics dashboard, transaction management, customer credit tracking, and a modern interface.",
         },
         {
-          title: "Task Management App",
+          title: "Focus Task Manager",
           description:
-            "A collaborative project management tool with real-time updates, kanban boards, and team analytics.",
+            "Productivity-centric task manager with a built-in focus timer. Features an intuitive task queue, dark mode support, and local data persistence.",
         },
         {
-          title: "AI Writing Assistant",
+          title: "Linkly - URL Shortener",
           description:
-            "An AI-powered writing tool that helps users create better content with grammar suggestions and style improvements.",
+            "Smart URL shortener. Transforms long URLs into short links, tracks clicks in real-time, and manages link history.",
         },
         {
           title: "Financial Dashboard",
@@ -96,32 +96,11 @@ export const translations = {
       title: "Work Experience",
       items: [
         {
-          title: "Senior Full Stack Developer",
-          company: "TechCorp Inc.",
-          period: "2022 — Present",
+          title: "Backend Development Intern",
+          company: "RightCom",
+          period: "July – Aug 2024",
           description:
-            "Lead development of customer-facing applications serving 100k+ users. Architected microservices infrastructure and mentored junior developers.",
-        },
-        {
-          title: "Full Stack Developer",
-          company: "StartupXYZ",
-          period: "2020 — 2022",
-          description:
-            "Built and maintained multiple client projects from concept to deployment. Implemented CI/CD pipelines and improved application performance by 40%.",
-        },
-        {
-          title: "Frontend Developer",
-          company: "Digital Agency Co.",
-          period: "2018 — 2020",
-          description:
-            "Developed responsive web applications for various clients across industries. Collaborated with designers to implement pixel-perfect UI components.",
-        },
-        {
-          title: "Junior Developer",
-          company: "WebDev Studios",
-          period: "2017 — 2018",
-          description:
-            "Started career building WordPress sites and custom themes. Learned fundamentals of web development and version control.",
+            "Developed backend services for a corporate client management interface and a family management app using Node.js/Express. Implemented RESTful APIs and MongoDB databases.",
         },
       ],
     },
@@ -207,14 +186,14 @@ export const translations = {
             "Solution de gestion de boutique tout-en-un (Monorepo). Intègre un tableau de bord analytique, la gestion des transactions, le suivi des crédits clients et une interface moderne.",
         },
         {
-          title: "Application de Gestion de Tâches",
+          title: "Focus Task Manager",
           description:
-            "Un outil de gestion de projet collaboratif avec mises à jour en temps réel, tableaux kanban et analyses d'équipe.",
+            "Gestionnaire de tâches axé sur la productivité avec minuteur de concentration. Inclut une file d'attente intuitive, un mode sombre et la persistance locale des données.",
         },
         {
-          title: "Assistant d'Écriture IA",
+          title: "Linkly - Raccourcisseur d'URLs",
           description:
-            "Un outil d'écriture alimenté par l'IA qui aide les utilisateurs à créer un meilleur contenu avec des suggestions de grammaire et d'amélioration du style.",
+            "Raccourcisseur d'URLs intelligent. Transforme les longues URLs en liens courts, suit les clics en temps réel et gère l'historique des liens.",
         },
         {
           title: "Tableau de Bord Financier",
@@ -248,32 +227,11 @@ export const translations = {
       title: "Expérience Professionnelle",
       items: [
         {
-          title: "Développeur Full Stack Senior",
-          company: "TechCorp Inc.",
-          period: "2022 — Présent",
+          title: "Stagiaire en Développement Backend",
+          company: "RightCom",
+          period: "Juil. – Août 2024",
           description:
-            "Direction du développement d'applications client servant plus de 100k utilisateurs. Architecture d'infrastructure microservices et mentorat de développeurs juniors.",
-        },
-        {
-          title: "Développeur Full Stack",
-          company: "StartupXYZ",
-          period: "2020 — 2022",
-          description:
-            "Construction et maintenance de multiples projets clients de la conception au déploiement. Implémentation de pipelines CI/CD et amélioration des performances de 40%.",
-        },
-        {
-          title: "Développeur Frontend",
-          company: "Digital Agency Co.",
-          period: "2018 — 2020",
-          description:
-            "Développement d'applications web responsives pour divers clients dans différentes industries. Collaboration avec les designers pour implémenter des composants UI pixel-perfect.",
-        },
-        {
-          title: "Développeur Junior",
-          company: "WebDev Studios",
-          period: "2017 — 2018",
-          description:
-            "Début de carrière avec la création de sites WordPress et thèmes personnalisés. Apprentissage des fondamentaux du développement web et du contrôle de version.",
+            "Développement backend pour une interface de gestion de clientèle entreprise et une application familiale avec Node.js/Express. Implémentation d'APIs RESTful et de bases de données MongoDB.",
         },
       ],
     },
