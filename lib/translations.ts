@@ -12,7 +12,7 @@ export const translations = {
     },
     hero: {
       role: "Full Stack Developer",
-      name: "Alex Chen",
+      name: "Aristide GBOHAIDA",
       description:
         "I build accessible, pixel-perfect digital experiences for the web. Crafting elegant solutions to complex problems with clean, maintainable code.",
       viewProjects: "View Projects",
@@ -46,11 +46,13 @@ export const translations = {
       title: "Featured Projects",
       liveDemo: "Live Demo",
       code: "Code",
+      showMore: "Show More",
+      showLess: "Show Less",
       items: [
         {
           title: "E-Commerce Platform",
           description:
-            "A full-featured e-commerce platform with real-time inventory management, payment processing, and an intuitive admin dashboard.",
+            "All-in-one shop management solution (Monorepo). Features an analytics dashboard, transaction management, customer credit tracking, and a modern interface.",
         },
         {
           title: "Task Management App",
@@ -66,6 +68,26 @@ export const translations = {
           title: "Financial Dashboard",
           description:
             "A comprehensive financial tracking dashboard with data visualization, budget planning, and expense analytics.",
+        },
+        {
+          title: "Social Media App",
+          description:
+            "A modern social networking platform with real-time messaging, story sharing, and interactive user profiles.",
+        },
+        {
+          title: "Fitness Tracker",
+          description:
+            "A health and fitness application for tracking workouts, nutrition logs, and visualizing progress over time.",
+        },
+        {
+          title: "Recipe Finder",
+          description:
+            "A culinary application helping users discover recipes based on available ingredients and dietary preferences.",
+        },
+        {
+          title: "Weather Dashboard",
+          description:
+            "A real-time weather forecasting tool with interactive maps, severe weather alerts, and location-based data.",
         },
       ],
     },
@@ -141,18 +163,18 @@ export const translations = {
     },
     hero: {
       role: "Développeur Full Stack",
-      name: "Alex Chen",
+      name: "Aristide GBOHAIDA",
       description:
         "Je crée des expériences numériques accessibles et pixel-perfect pour le web. Je conçois des solutions élégantes à des problèmes complexes avec un code propre et maintenable.",
       viewProjects: "Voir les projets",
       contactMe: "Me contacter",
-      typingTexts: ["Développeur Full Stack", "Spécialiste React", "Passionné UI/UX", "Résolveur de Problèmes"],
+      typingTexts: ["Développeur Full Stack", "Specialiste API REST", "Passionné UI/UX", "Résolveur de Problèmes"],
       downloadCV: "Télécharger CV",
     },
     about: {
       label: "À propos",
       title: "Passionné par la création d'expériences numériques",
-      p1: "Je suis développeur full stack avec plus de 5 ans d'expérience dans la création d'applications web à la fois belles et fonctionnelles. Mon parcours a commencé par une curiosité sur le fonctionnement des choses, ce qui m'a conduit à poursuivre un diplôme en informatique.",
+      p1: "Je suis développeur full stack avec 1 ans d'expérience dans la création d'applications web à la fois belles et fonctionnelles. Mon parcours a commencé par une curiosité sur le fonctionnement des choses, ce qui m'a conduit à poursuivre un diplôme en informatique.",
       p2: "Actuellement, je me spécialise dans la création d'applications web modernes utilisant React, Node.js et les technologies cloud. Je suis particulièrement passionné par la création d'interfaces accessibles et l'écriture de code propre et maintenable.",
       p3: "Quand je ne code pas, vous me trouverez en train d'explorer de nouvelles technologies, de contribuer à des projets open-source ou de partager mes connaissances à travers l'écriture technique.",
       cleanCode: "Adepte du Code Propre",
@@ -176,11 +198,13 @@ export const translations = {
       title: "Projets en Vedette",
       liveDemo: "Démo",
       code: "Code",
+      showMore: "Voir plus",
+      showLess: "Voir moins",
       items: [
         {
           title: "Plateforme E-Commerce",
           description:
-            "Une plateforme e-commerce complète avec gestion d'inventaire en temps réel, traitement des paiements et un tableau de bord admin intuitif.",
+            "Solution de gestion de boutique tout-en-un (Monorepo). Intègre un tableau de bord analytique, la gestion des transactions, le suivi des crédits clients et une interface moderne.",
         },
         {
           title: "Application de Gestion de Tâches",
@@ -196,6 +220,26 @@ export const translations = {
           title: "Tableau de Bord Financier",
           description:
             "Un tableau de bord complet de suivi financier avec visualisation de données, planification budgétaire et analyses de dépenses.",
+        },
+        {
+          title: "Application Réseau Social",
+          description:
+            "Une plateforme de réseau social moderne avec messagerie instantanée, partage de stories et profils utilisateurs interactifs.",
+        },
+        {
+          title: "Suivi de Fitness",
+          description:
+            "Une application de santé et fitness pour le suivi des entraînements, journaux de nutrition et visualisation des progrès.",
+        },
+        {
+          title: "Recherche de Recettes",
+          description:
+            "Une application culinaire aidant les utilisateurs à découvrir des recettes basées sur les ingrédients disponibles et préférences.",
+        },
+        {
+          title: "Tableau de Bord Météo",
+          description:
+            "Un outil de prévisions météo en temps réel avec cartes interactives, alertes météo et données basées sur la localisation.",
         },
       ],
     },

@@ -15,17 +15,17 @@ const skills = {
   ],
   backend: [
     { name: "Node.js", level: 90 },
-    { name: "Python", level: 80 },
-    { name: "PostgreSQL", level: 85 },
-    { name: "GraphQL", level: 80 },
+    { name: "Express.js", level: 80 },
+    { name: "MongoDB", level: 85 },
+    { name: "MySQL", level: 80 },
     { name: "REST APIs", level: 95 },
   ],
   tools: [
-    { name: "Git", level: 95 },
-    { name: "Docker", level: 80 },
-    { name: "AWS", level: 75 },
-    { name: "Vercel", level: 90 },
-    { name: "Figma", level: 70 },
+    { name: "Git", level: 80 },
+    { name: "Docker", level: 20 },
+    { name: "GitHub", level: 75 },
+    { name: "Vercel", level: 80 },
+    { name: "Render", level: 80 },
   ],
 }
 

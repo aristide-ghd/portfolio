@@ -50,7 +50,7 @@ export function HeroSection() {
 
               <div className="flex items-center gap-4 pt-4">
                 <a
-                  href="https://github.com"
+                  href="https://github.com/aristide-ghd"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-muted-foreground hover:text-primary hover:scale-110 transition-all duration-200"
@@ -59,7 +59,7 @@ export function HeroSection() {
                   <span className="sr-only">GitHub</span>
                 </a>
                 <a
-                  href="https://linkedin.com"
+                  href="https://www.linkedin.com/in/aristidegboha%C3%AFda"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-muted-foreground hover:text-primary hover:scale-110 transition-all duration-200"
@@ -68,7 +68,7 @@ export function HeroSection() {
                   <span className="sr-only">LinkedIn</span>
                 </a>
                 <a
-                  href="mailto:alex@example.com"
+                  href="mailto:aristidegbohaida@gmail.com"
                   className="text-muted-foreground hover:text-primary hover:scale-110 transition-all duration-200"
                 >
                   <Mail className="h-5 w-5" />
