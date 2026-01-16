@@ -1,6 +1,6 @@
 "use client"
 
-import { ExternalLink, Github, ChevronDown, ChevronUp } from "lucide-react"
+import { ExternalLink, ChevronDown, ChevronUp } from "lucide-react"
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -13,56 +13,48 @@ const projectsData = [
     imageClassName: "object-contain bg-white p-2",
     tech: ['React', 'TypeScript', 'Node.js', 'Express', 'MongoDB', 'Tailwind CSS'],
     liveUrl: "https://be.eurinhash.com",
-    githubUrl: "https://github.com/aristide-ghd/boutique_easy",
   },
   {
     image: "/focus-tache.png",
     imageClassName: "object-contain bg-black/75 p-2",
     tech: ["Next.js", "TypeScript", "Tailwind CSS"],
     liveUrl: "https://managertask.vercel.app/",
-    githubUrl: "https://github.com/aristide-ghd/focus-tache",
   },
   {
     image: "/linkly.png",
     imageClassName: "object-contain bg-black/75 p-2",
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "MongoDB"],
     liveUrl: "https://linkurl.vercel.app",
-    githubUrl: "https://github.com/aristide-ghd/linkly",
   },
   {
     image: "/capemploi_white.png",
     imageClassName: "object-contain bg-white p-2",
     tech: ["Next.js", "TypeScript", "MongoDB", "Tailwind CSS"],
     liveUrl: "https://capemploi.vercel.app/",
-    githubUrl: "https://github.com/aristide-ghd/capemploi",
   },
   {
     image: "/social-media-app-dark-theme.png",
-    imageClassName: "object-contain bg-[#1F1F1F] p-4",
+    imageClassName: "object-contain bg-primary/20 p-4",
     tech: ["React Native", "Firebase", "Redux"],
     liveUrl: "https://example.com",
-    githubUrl: "https://github.com",
   },
   {
     image: "/fitness-tracker-dark-theme.png",
-    imageClassName: "object-contain bg-[#0F0F0F] p-4",
+    imageClassName: "object-contain bg-primary/20 p-4",
     tech: ["Flutter", "Dart", "Google Fit API"],
     liveUrl: "https://example.com",
-    githubUrl: "https://github.com",
   },
   {
     image: "/recipe-finder-dark-theme.png",
-    imageClassName: "object-contain bg-[#121212] p-4",
+    imageClassName: "object-contain bg-primary/20 p-4",
     tech: ["Vue.js", "Nuxt", "Spoonacular API"],
     liveUrl: "https://example.com",
-    githubUrl: "https://github.com",
   },
   {
     image: "/weather-dashboard-dark-theme.png",
-    imageClassName: "object-contain bg-[#101014] p-4",
+    imageClassName: "object-contain bg-primary/20 p-4",
     tech: ["Angular", "RxJS", "OpenWeatherMap"],
     liveUrl: "https://example.com",
-    githubUrl: "https://github.com",
   },
 ]
 
@@ -129,12 +121,6 @@ export function ProjectsSection() {
                         <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
                           <ExternalLink className="h-4 w-4" />
                           {t.projects.liveDemo}
-                        </a>
-                      </Button>
-                      <Button asChild size="sm" variant="ghost" className="gap-2 hover:bg-primary/10">
-                        <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-                          <Github className="h-4 w-4" />
-                          {t.projects.code}
                         </a>
                       </Button>
                     </div>
