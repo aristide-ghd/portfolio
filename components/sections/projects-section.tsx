@@ -30,11 +30,11 @@ const projectsData = [
     githubUrl: "https://github.com/aristide-ghd/linkly",
   },
   {
-    image: "/financial-analytics-dashboard-dark-theme.jpg",
+    image: "/capemploi_white.png",
     imageClassName: "object-contain bg-white p-2",
-    tech: ["React", "D3.js", "Python", "FastAPI"],
-    liveUrl: "https://example.com",
-    githubUrl: "https://github.com",
+    tech: ["Next.js", "TypeScript", "MongoDB", "Tailwind CSS"],
+    liveUrl: "https://capemploi.vercel.app/",
+    githubUrl: "https://github.com/aristide-ghd/capemploi",
   },
   {
     image: "/social-media-app-dark-theme.png",

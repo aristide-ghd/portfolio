@@ -65,9 +65,9 @@ export const translations = {
             "Smart URL shortener. Transforms long URLs into short links, tracks clicks in real-time, and manages link history.",
         },
         {
-          title: "Financial Dashboard",
+          title: "CapEmploi - Job Application Tracker",
           description:
-            "A comprehensive financial tracking dashboard with data visualization, budget planning, and expense analytics.",
+            "A smart and modern web application designed to help job seekers organize their applications, track application status, and automate follow-ups via an email notification system.",
         },
         {
           title: "Social Media App",
@@ -111,7 +111,7 @@ export const translations = {
         "Have a project in mind or just want to chat? Feel free to reach out. I'm always open to discussing new opportunities.",
       email: "Email",
       location: "Location",
-      locationValue: "San Francisco, CA",
+      locationValue: "Abomey-Calavi",
       connect: "Connect with me",
       name: "Name",
       namePlaceholder: "John Doe",
@@ -128,7 +128,6 @@ export const translations = {
     },
     footer: {
       rights: "All rights reserved.",
-      builtWith: "Built with",
     },
   },
   fr: {
@@ -196,9 +195,9 @@ export const translations = {
             "Raccourcisseur d'URLs intelligent. Transforme les longues URLs en liens courts, suit les clics en temps réel et gère l'historique des liens.",
         },
         {
-          title: "Tableau de Bord Financier",
+          title: "CapEmploi - Suivi de Candidatures",
           description:
-            "Un tableau de bord complet de suivi financier avec visualisation de données, planification budgétaire et analyses de dépenses.",
+            "Une application web intelligente et moderne conçue pour aider les chercheurs d'emploi à organiser leurs candidatures, suivre l'état de leurs postulations, et automatiser les relances via un système de notifications par email.",
         },
         {
           title: "Application Réseau Social",
@@ -242,7 +241,7 @@ export const translations = {
         "Vous avez un projet en tête ou souhaitez simplement discuter ? N'hésitez pas à me contacter. Je suis toujours ouvert à discuter de nouvelles opportunités.",
       email: "Email",
       location: "Localisation",
-      locationValue: "San Francisco, CA",
+      locationValue: "Abomey-Calavi",
       connect: "Me suivre",
       name: "Nom",
       namePlaceholder: "Jean Dupont",
@@ -259,7 +258,6 @@ export const translations = {
     },
     footer: {
       rights: "Tous droits réservés.",
-      builtWith: "Construit avec",
     },
   },
 }

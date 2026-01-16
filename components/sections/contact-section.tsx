@@ -3,7 +3,8 @@
 import type React from "react"
 
 import { useState } from "react"
-import { Github, Linkedin, Mail, Send, MapPin, CheckCircle, XCircle } from "lucide-react"
+import { Github, Linkedin, Mail, Send, MapPin } from "lucide-react"
+import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -14,26 +15,50 @@ import { cn } from "@/lib/utils"
 
 export function ContactSection() {
   const [isSubmitting, setIsSubmitting] = useState(false)
-  const [formStatus, setFormStatus] = useState<"idle" | "success" | "error">("idle")
   const { t } = useLanguage()
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setIsSubmitting(true)
-    setFormStatus("idle")
+
+    const formData = new FormData(e.currentTarget)
+    const data = {
+      name: formData.get("name"),
+      email: formData.get("email"),
+      subject: formData.get("subject"),
+      message: formData.get("message"),
+      website: formData.get("website"), // Honeypot
+    }
+
+    const promise = fetch("/api/contact", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+    }).then(async (response) => {
+      if (!response.ok) {
+        const errorData = await response.json()
+        throw new Error(errorData.error || "Une erreur est survenue")
+      }
+      return response.json()
+    })
+
+    toast.promise(promise, {
+      loading: "Envoi du message...",
+      success: (data) => {
+        ; (e.target as HTMLFormElement).reset()
+        return data.message || "Message envoyé avec succès !"
+      },
+      error: (err) => err.message || "Une erreur est survenue.",
+    })
 
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1000))
-      setFormStatus("success")
-      // Reset form
-      const form = e.target as HTMLFormElement
-      form.reset()
-    } catch {
-      setFormStatus("error")
+      await promise
+    } catch (error) {
+      console.error("Form submission error:", error)
     } finally {
       setIsSubmitting(false)
-      // Reset status after 5 seconds
-      setTimeout(() => setFormStatus("idle"), 5000)
     }
   }
 
@@ -58,8 +83,8 @@ export function ContactSection() {
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground">{t.contact.email}</p>
-                    <a href="mailto:alex@example.com" className="text-foreground hover:text-primary transition-colors">
-                      alex@example.com
+                    <a href="mailto:aristidegbohaida@gmail.com" className="text-foreground hover:text-primary transition-colors">
+                      aristidegbohaida@gmail.com
                     </a>
                   </div>
                 </div>
@@ -79,7 +104,7 @@ export function ContactSection() {
                 <p className="text-sm text-muted-foreground mb-4">{t.contact.connect}</p>
                 <div className="flex gap-4">
                   <a
-                    href="https://github.com"
+                    href="https://github.com/aristide-ghd"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-12 h-12 rounded-lg bg-card border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 hover:scale-110 transition-all duration-200"
@@ -87,7 +112,7 @@ export function ContactSection() {
                     <Github className="h-5 w-5" />
                   </a>
                   <a
-                    href="https://linkedin.com"
+                    href="https://linkedin.com/in/aristide-gbohaida"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-12 h-12 rounded-lg bg-card border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 hover:scale-110 transition-all duration-200"
@@ -95,7 +120,7 @@ export function ContactSection() {
                     <Linkedin className="h-5 w-5" />
                   </a>
                   <a
-                    href="mailto:alex@example.com"
+                    href="mailto:aristidegbohaida@gmail.com"
                     className="w-12 h-12 rounded-lg bg-card border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 hover:scale-110 transition-all duration-200"
                   >
                     <Mail className="h-5 w-5" />
@@ -140,6 +165,12 @@ export function ContactSection() {
                   className="focus:border-primary transition-colors"
                 />
               </div>
+
+              {/* Honeypot field - hidden from humans */}
+              <div style={{ display: "none" }} aria-hidden="true">
+                <Input id="website" name="website" tabIndex={-1} autoComplete="off" />
+              </div>
+
               <div className="space-y-2">
                 <Label htmlFor="message">{t.contact.message}</Label>
                 <Textarea
@@ -152,28 +183,7 @@ export function ContactSection() {
                 />
               </div>
 
-              {formStatus !== "idle" && (
-                <div
-                  className={cn(
-                    "flex items-center gap-2 p-4 rounded-lg",
-                    formStatus === "success"
-                      ? "bg-green-500/10 text-green-600 dark:text-green-400"
-                      : "bg-red-500/10 text-red-600 dark:text-red-400",
-                  )}
-                >
-                  {formStatus === "success" ? (
-                    <>
-                      <CheckCircle className="h-5 w-5" />
-                      <span>{t.contact.successMessage}</span>
-                    </>
-                  ) : (
-                    <>
-                      <XCircle className="h-5 w-5" />
-                      <span>{t.contact.errorMessage}</span>
-                    </>
-                  )}
-                </div>
-              )}
+
 
               <Button
                 type="submit"
