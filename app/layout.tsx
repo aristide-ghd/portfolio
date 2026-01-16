@@ -29,6 +29,7 @@ export const viewport: Viewport = {
 }
 
 import { Toaster } from "sonner"
+import { PWAInstallPrompt } from "@/components/pwa-install-prompt"
 
 export default function RootLayout({
   children,
@@ -41,6 +42,7 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
           <LanguageProvider>
             {children}
+            <PWAInstallPrompt />
             <Toaster position="top-center" richColors />
           </LanguageProvider>
         </ThemeProvider>

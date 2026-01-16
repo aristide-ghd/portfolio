@@ -129,6 +129,13 @@ export const translations = {
     footer: {
       rights: "All rights reserved.",
     },
+    pwa: {
+      installTitle: "Install Portfolio",
+      installDesc: "Install the app on your home screen for quick access and a seamless experience.",
+      installBtn: "Install",
+      iosInstructions: "Tap 'Share' and then 'Add to Home Screen'",
+      close: "Close",
+    },
   },
   fr: {
     nav: {
@@ -258,6 +265,13 @@ export const translations = {
     },
     footer: {
       rights: "Tous droits réservés.",
+    },
+    pwa: {
+      installTitle: "Installer le Portfolio",
+      installDesc: "Installez l'application sur votre écran d'accueil pour un accès rapide et une expérience fluide.",
+      installBtn: "Installer",
+      iosInstructions: "Appuyez sur 'Partager' puis sur 'Sur l'écran d'accueil'",
+      close: "Fermer",
     },
   },
 }
