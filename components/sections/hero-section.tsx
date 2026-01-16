@@ -78,10 +78,10 @@ export function HeroSection() {
             </div>
           </AnimateOnScroll>
 
-          <AnimateOnScroll animation="fade-left" delay={200} className="hidden lg:flex justify-center">
+          <AnimateOnScroll animation="fade-left" delay={200} className="flex justify-center order-first lg:order-none">
             <div className="relative group cursor-pointer">
               <div className="absolute -inset-4 bg-primary/20 rounded-full blur-3xl group-hover:bg-primary/30 transition-all duration-500" />
-              <div className="relative w-80 h-80 rounded-full bg-gradient-to-br from-primary/30 to-primary/10 border border-primary/20 flex items-center justify-center overflow-hidden group-hover:border-primary/40 transition-all duration-300">
+              <div className="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-gradient-to-br from-primary/30 to-primary/10 border border-primary/20 flex items-center justify-center overflow-hidden group-hover:border-primary/40 transition-all duration-300">
                 <img
                   src="/professional-developer-portrait-photo.jpg"
                   alt="Profile"
