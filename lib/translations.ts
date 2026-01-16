@@ -23,7 +23,7 @@ export const translations = {
     about: {
       label: "About Me",
       title: "Passionate about crafting digital experiences",
-      p1: "I'm a full stack developer with 5+ years of experience building web applications that are both beautiful and functional. My journey started with a curiosity about how things work, which led me to pursue a degree in Computer Science.",
+      p1: "I'm a full stack developer with 1+ years of experience building web applications that are both beautiful and functional. My journey started with a curiosity about how things work, which led me to pursue a degree in Computer Science.",
       p2: "Currently, I specialize in building modern web applications using React, Node.js, and cloud technologies. I'm particularly passionate about creating accessible interfaces and writing clean, maintainable code.",
       p3: "When I'm not coding, you'll find me exploring new technologies, contributing to open-source projects, or sharing knowledge through technical writing.",
       cleanCode: "Clean Code Advocate",
@@ -152,7 +152,7 @@ export const translations = {
     about: {
       label: "À propos",
       title: "Passionné par la création d'expériences numériques",
-      p1: "Je suis développeur full stack avec 1 ans d'expérience dans la création d'applications web à la fois belles et fonctionnelles. Mon parcours a commencé par une curiosité sur le fonctionnement des choses, ce qui m'a conduit à poursuivre un diplôme en informatique.",
+      p1: "Je suis développeur full stack avec 1+ d'expérience dans la création d'applications web à la fois belles et fonctionnelles. Mon parcours a commencé par une curiosité sur le fonctionnement des choses, ce qui m'a conduit à poursuivre un diplôme en informatique.",
       p2: "Actuellement, je me spécialise dans la création d'applications web modernes utilisant React, Node.js et les technologies cloud. Je suis particulièrement passionné par la création d'interfaces accessibles et l'écriture de code propre et maintenable.",
       p3: "Quand je ne code pas, vous me trouverez en train d'explorer de nouvelles technologies, de contribuer à des projets open-source ou de partager mes connaissances à travers l'écriture technique.",
       cleanCode: "Adepte du Code Propre",
