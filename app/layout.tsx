@@ -15,6 +15,8 @@ export const metadata: Metadata = {
     "Professional portfolio of Aristide GBOHAIDA - Full Stack Developer specializing in building scalable web applications and elegant user experiences.",
   manifest: "/manifest.json",
   icons: {
+    icon: "/icon.png",
+    shortcut: "/icon.png",
     apple: "/apple-icon.png",
   },
 }
