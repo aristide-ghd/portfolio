@@ -12,7 +12,7 @@ export function ExperienceSection() {
   const { t } = useLanguage()
 
   return (
-    <section id="experience" className="py-24">
+    <section id="experience" className="py-24 overflow-x-hidden">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimateOnScroll animation="fade-up">
           <div className="text-center mb-16">
