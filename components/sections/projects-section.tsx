@@ -1,154 +1,82 @@
 "use client"
 
-import { ExternalLink, ChevronDown, ChevronUp } from "lucide-react"
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { useLanguage } from "@/lib/language-context"
-import { AnimateOnScroll } from "@/components/animate-on-scroll"
+import { ArrowRight } from "lucide-react"
 
-const projectsData = [
-  {
-    image: "/b-easy-enhanced-white.png",
-    imageClassName: "object-contain bg-white p-2",
-    tech: ['React', 'TypeScript', 'Node.js', 'Express', 'MongoDB', 'Tailwind CSS'],
-    liveUrl: "https://be.eurinhash.com",
-  },
-  {
-    image: "/focus-tache.png",
-    imageClassName: "object-contain bg-black/75 p-2",
-    tech: ["Next.js", "TypeScript", "Tailwind CSS"],
-    liveUrl: "https://managertask.vercel.app/",
-  },
-  {
-    image: "/linkly.png",
-    imageClassName: "object-contain bg-black/75 p-2",
-    tech: ["Next.js", "TypeScript", "Tailwind CSS", "MongoDB"],
-    liveUrl: "https://linkurl.vercel.app",
-  },
-  {
-    image: "/capemploi_white.png",
-    imageClassName: "object-contain bg-white p-2",
-    tech: ["Next.js", "TypeScript", "MongoDB", "Tailwind CSS"],
-    liveUrl: "https://capemploi.vercel.app/",
-  },
-  {
-    image: "/social-media-app-dark-theme.png",
-    imageClassName: "object-contain bg-primary/20 p-4",
-    tech: ["React Native", "Firebase", "Redux"],
-    liveUrl: "https://example.com",
-  },
-  {
-    image: "/fitness-tracker-dark-theme.png",
-    imageClassName: "object-contain bg-primary/20 p-4",
-    tech: ["Flutter", "Dart", "Google Fit API"],
-    liveUrl: "https://example.com",
-  },
-  {
-    image: "/recipe-finder-dark-theme.png",
-    imageClassName: "object-contain bg-primary/20 p-4",
-    tech: ["Vue.js", "Nuxt", "Spoonacular API"],
-    liveUrl: "https://example.com",
-  },
-  {
-    image: "/weather-dashboard-dark-theme.png",
-    imageClassName: "object-contain bg-primary/20 p-4",
-    tech: ["Angular", "RxJS", "OpenWeatherMap"],
-    liveUrl: "https://example.com",
-  },
-]
+import { AnimateOnScroll } from "@/components/animate-on-scroll"
+import { Container } from "@/components/ui/container"
+import { Link } from "@/components/ui/link"
+import { Section, SectionHeader } from "@/components/ui/section"
+import { TechBadge } from "@/components/ui/tech-badge"
+import { useLanguage } from "@/lib/language-context"
 
 export function ProjectsSection() {
   const { t } = useLanguage()
-  const [visibleCount, setVisibleCount] = useState(4)
-
-  const toggleProjects = () => {
-    if (visibleCount >= projectsData.length) {
-      setVisibleCount(4)
-      document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })
-    } else {
-      setVisibleCount((prev) => Math.min(prev + 4, projectsData.length))
-    }
-  }
-
-  const visibleProjects = projectsData.slice(0, visibleCount)
 
   return (
-    <section id="projects" className="py-24 bg-muted/30">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <AnimateOnScroll animation="fade-up">
-          <div className="text-center mb-16">
-            <p className="text-primary font-mono text-sm tracking-wider uppercase mb-2">{t.projects.label}</p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-foreground">{t.projects.title}</h2>
-          </div>
-        </AnimateOnScroll>
+    <Section id="projects" className="bg-surface-2/30">
+      <Container>
+        <SectionHeader
+          eyebrow={t.projects.label}
+          title={t.projects.title}
+          description={t.projects.description}
+          align="center"
+          className="mx-auto mb-14"
+        />
 
-        <div className="grid md:grid-cols-2 gap-8">
-          {visibleProjects.map((project, index) => {
-            // Type assertion to access potential extra property safely
-            const customImageClass = (project as any).imageClassName;
+        <div className="grid gap-6 lg:grid-cols-2">
+          {t.projects.items.map((project, index) => (
+            <AnimateOnScroll
+              key={project.slug}
+              animation="fade-up"
+              delay={index * 100}
+              className="h-full"
+            >
+              <article className="card-surface flex h-full flex-col overflow-hidden">
+                <div className="relative flex h-40 items-end justify-between overflow-hidden border-b border-border bg-surface-2/50 p-6">
+                  <div
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-[size:2.5rem_2.5rem] opacity-50 [mask-image:linear-gradient(to_bottom,black,transparent)]"
+                  />
+                  <p className="relative font-mono text-caption uppercase tracking-[0.18em] text-muted-foreground">
+                    {project.category}
+                  </p>
+                  <span
+                    aria-hidden
+                    className="relative font-mono text-5xl font-bold text-primary/20"
+                  >
+                    0{index + 1}
+                  </span>
+                </div>
 
-            return (
-              <AnimateOnScroll key={index} animation="fade-up" delay={index * 100} className="h-full">
-                <div className="group h-full flex flex-col bg-card rounded-lg border border-border overflow-hidden hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-1 transition-all duration-300">
-                  <div className="aspect-video overflow-hidden bg-muted relative shrink-0">
-                    <img
-                      src={project.image || "/placeholder.svg"}
-                      alt={t.projects.items[index].title}
-                      className={`w-full h-full transition-transform duration-500 ${customImageClass ? customImageClass : "object-cover"}`}
-                    />
-                    <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/10 transition-colors duration-300" />
+                <div className="flex flex-1 flex-col gap-4 p-6">
+                  <div className="space-y-2">
+                    <h3 className="text-h4 font-semibold text-foreground">{project.title}</h3>
+                    <p className="text-small text-muted-foreground">{project.summary}</p>
                   </div>
-                  <div className="p-6 flex flex-col flex-1 gap-4">
-                    <h3 className="text-xl font-semibold text-foreground group-hover:text-primary transition-colors">
-                      {t.projects.items[index].title}
-                    </h3>
-                    <p className="text-muted-foreground text-sm leading-relaxed">{t.projects.items[index].description}</p>
-                    <div className="flex flex-wrap gap-2 mt-auto pt-4">
-                      {project.tech.map((tech) => (
-                        <Badge key={tech} variant="secondary" className="text-xs hover:bg-primary/20 transition-colors">
-                          {tech}
-                        </Badge>
-                      ))}
-                    </div>
-                    <div className="flex gap-3 pt-2">
-                      <Button
-                        asChild
-                        size="sm"
-                        variant="outline"
-                        className="gap-2 bg-transparent hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all"
-                      >
-                        <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                          <ExternalLink className="h-4 w-4" />
-                          {t.projects.liveDemo}
-                        </a>
-                      </Button>
-                    </div>
+
+                  <p className="text-small text-muted-foreground">
+                    <span className="font-medium text-foreground">{t.projects.role} :</span>{" "}
+                    {project.role}
+                  </p>
+
+                  <div className="flex flex-wrap gap-2">
+                    {project.stack.map((tech) => (
+                      <TechBadge key={tech}>{tech}</TechBadge>
+                    ))}
+                  </div>
+
+                  <div className="mt-auto pt-2">
+                    <Link href={`/projects/${project.slug}`}>
+                      {t.projects.viewCaseStudy}
+                      <ArrowRight className="size-3.5" />
+                    </Link>
                   </div>
                 </div>
-              </AnimateOnScroll>
-            )
-          })}
+              </article>
+            </AnimateOnScroll>
+          ))}
         </div>
-
-        {projectsData.length > 4 && (
-          <div className="mt-12 text-center">
-            <Button variant="outline" size="lg" onClick={toggleProjects} className="gap-2 min-w-[200px]">
-              {visibleCount >= projectsData.length ? (
-                <>
-                  {t.projects.showLess}
-                  <ChevronUp className="h-4 w-4" />
-                </>
-              ) : (
-                <>
-                  {t.projects.showMore}
-                  <ChevronDown className="h-4 w-4" />
-                </>
-              )}
-            </Button>
-          </div>
-        )}
-      </div>
-    </section>
+      </Container>
+    </Section>
   )
 }

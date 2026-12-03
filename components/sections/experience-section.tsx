@@ -1,61 +1,80 @@
 "use client"
 
-import { Badge } from "@/components/ui/badge"
-import { useLanguage } from "@/lib/language-context"
-import { AnimateOnScroll } from "@/components/animate-on-scroll"
+import { Check } from "lucide-react"
 
-const techStacks = [
-  ["React", "Node.js", "Express", "MongoDB", "Git"],
-]
+import { AnimateOnScroll } from "@/components/animate-on-scroll"
+import { Container } from "@/components/ui/container"
+import { Section, SectionHeader } from "@/components/ui/section"
+import { TechBadge } from "@/components/ui/tech-badge"
+import { useLanguage } from "@/lib/language-context"
 
 export function ExperienceSection() {
   const { t } = useLanguage()
 
   return (
-    <section id="experience" className="py-24 overflow-x-hidden">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <AnimateOnScroll animation="fade-up">
-          <div className="text-center mb-16">
-            <p className="text-primary font-mono text-sm tracking-wider uppercase mb-2">{t.experience.label}</p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-foreground">{t.experience.title}</h2>
-          </div>
-        </AnimateOnScroll>
+    <Section id="experience">
+      <Container>
+        <SectionHeader
+          eyebrow={t.experience.label}
+          title={t.experience.title}
+          align="center"
+          className="mx-auto mb-14"
+        />
 
-        <div className="relative">
-          {/* Timeline line */}
-          <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-px bg-border md:-translate-x-px" />
+        <div className="mx-auto max-w-3xl space-y-10">
+          {t.experience.items.map((experience, index) => (
+            <AnimateOnScroll key={`${experience.company}-${index}`} animation="fade-up">
+              <article className="relative border-l border-border pl-6 sm:pl-8">
+                <span
+                  aria-hidden
+                  className="absolute -left-[5px] top-1.5 size-2.5 rounded-full bg-primary ring-4 ring-background"
+                />
 
-          <div className="space-y-12">
-            {t.experience.items.map((exp, index) => (
-              <AnimateOnScroll key={index} animation={index % 2 === 0 ? "fade-right" : "fade-left"} delay={index * 100}>
-                <div className={`relative grid md:grid-cols-2 gap-8 ${index % 2 === 0 ? "md:text-right" : ""}`}>
-                  <div className="absolute left-0 md:left-1/2 top-0 w-3 h-3 bg-primary rounded-full -translate-x-1 md:-translate-x-1.5 ring-4 ring-background">
-                    <div className="absolute inset-0 bg-primary rounded-full animate-ping opacity-25" />
-                  </div>
-
-                  <div
-                    className={`pl-8 md:pl-0 ${index % 2 === 0 ? "md:pr-12" : "md:col-start-2 md:pl-12 md:text-left"}`}
-                  >
-                    <div className="space-y-3 p-4 -m-4 rounded-lg hover:bg-muted/50 transition-colors">
-                      <span className="text-sm text-muted-foreground font-mono">{exp.period}</span>
-                      <h3 className="text-xl font-semibold text-foreground">{exp.title}</h3>
-                      <p className="text-primary font-medium">{exp.company}</p>
-                      <p className="text-muted-foreground text-sm leading-relaxed">{exp.description}</p>
-                      <div className={`flex flex-wrap gap-2 ${index % 2 === 0 ? "md:justify-end" : ""}`}>
-                        {techStacks[index].map((tech) => (
-                          <Badge key={tech} variant="secondary" className="text-xs">
-                            {tech}
-                          </Badge>
-                        ))}
-                      </div>
+                <div className="space-y-5">
+                  <div className="space-y-1">
+                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                      <h3 className="text-h3 font-semibold text-foreground">{experience.title}</h3>
+                      {experience.period ? (
+                        <span className="font-mono text-small text-muted-foreground">
+                          {experience.period}
+                        </span>
+                      ) : null}
                     </div>
+                    <p className="text-small font-medium text-primary">
+                      {experience.company}{" "}
+                      <span className="text-muted-foreground">· {experience.subtitle}</span>
+                    </p>
                   </div>
+
+                  <p className="text-body text-muted-foreground">{experience.description}</p>
+
+                  <ul className="grid gap-2 sm:grid-cols-2">
+                    {experience.contributions.map((contribution) => (
+                      <li
+                        key={contribution}
+                        className="flex items-start gap-2 text-small text-muted-foreground"
+                      >
+                        <Check className="mt-0.5 size-3.5 shrink-0 text-primary" aria-hidden />
+                        <span>{contribution}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="flex flex-wrap gap-2">
+                    {experience.tech.map((tech) => (
+                      <TechBadge key={tech}>{tech}</TechBadge>
+                    ))}
+                  </div>
+
+                  {experience.note ? (
+                    <p className="text-caption text-muted-foreground">{experience.note}</p>
+                  ) : null}
                 </div>
-              </AnimateOnScroll>
-            ))}
-          </div>
+              </article>
+            </AnimateOnScroll>
+          ))}
         </div>
-      </div>
-    </section>
+      </Container>
+    </Section>
   )
 }
