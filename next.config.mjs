@@ -44,6 +44,10 @@ if (isProduction) {
 const nextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
   async headers() {
     return [
       {
