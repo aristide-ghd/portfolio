@@ -28,17 +28,51 @@ const WINDOW = 60 * 60 * 1000 // 1 heure
 
 // Validation Schema
 const contactSchema = z.object({
-    name: z.string().min(2, "Le nom est trop court").max(100, "Le nom est trop long"),
-    email: z.string().email("Format d'email invalide"),
-    subject: z.string().min(2, "Le sujet est trop court").max(200, "Le sujet est trop long"),
-    message: z.string().min(10, "Le message est trop court").max(5000, "Le message est trop long"),
-    website: z.string().optional(), // Honeypot
+    name: z.string().trim().min(2, "Le nom est trop court").max(100, "Le nom est trop long"),
+    email: z
+        .string()
+        .trim()
+        .email("Format d'email invalide")
+        .max(254, "L'email est trop long"),
+    subject: z.string().trim().min(2, "Le sujet est trop court").max(200, "Le sujet est trop long"),
+    message: z
+        .string()
+        .trim()
+        .min(10, "Le message est trop court")
+        .max(5000, "Le message est trop long"),
+    website: z.string().trim().max(200).optional(), // Honeypot
 })
+
+const MAX_BODY_BYTES = 20_000
 
 export async function POST(req: Request) {
     try {
-        const ip = req.headers.get("x-forwarded-for") || "anonymous"
+        const contentType = req.headers.get("content-type")?.toLowerCase() ?? ""
+        if (!contentType.includes("application/json")) {
+            return NextResponse.json(
+                { error: "Type de contenu non pris en charge." },
+                { status: 415 }
+            )
+        }
+
+        const contentLength = Number(req.headers.get("content-length") ?? 0)
+        if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
+            return NextResponse.json({ error: "Requête trop volumineuse." }, { status: 413 })
+        }
+
+        const forwardedFor = req.headers.get("x-forwarded-for")
+        const ip = (
+            forwardedFor?.split(",")[0]?.trim() ||
+            req.headers.get("x-real-ip") ||
+            "anonymous"
+        ).slice(0, 64)
         const now = Date.now()
+
+        if (rateLimitMap.size > 5000) {
+            for (const [key, value] of rateLimitMap) {
+                if (now - value.lastReset > WINDOW) rateLimitMap.delete(key)
+            }
+        }
 
         // Rate Limiting Logic
         const rateData = rateLimitMap.get(ip)
@@ -57,13 +91,26 @@ export async function POST(req: Request) {
             rateLimitMap.set(ip, { count: 1, lastReset: now })
         }
 
-        const body = await req.json()
+        const rawBody = await req.text()
+        if (rawBody.length > MAX_BODY_BYTES) {
+            return NextResponse.json({ error: "Requête trop volumineuse." }, { status: 413 })
+        }
+
+        let body: unknown
+        try {
+            body = JSON.parse(rawBody)
+        } catch {
+            return NextResponse.json(
+                { error: "Corps de requête invalide." },
+                { status: 400 }
+            )
+        }
 
         // Validation Zod
         const validation = contactSchema.safeParse(body)
         if (!validation.success) {
             return NextResponse.json(
-                { error: validation.error.errors[0].message },
+                { error: validation.error.issues[0].message },
                 { status: 400 }
             )
         }
@@ -82,7 +129,7 @@ export async function POST(req: Request) {
 
         if (!storageEnabled && !resend) {
             return NextResponse.json(
-                { error: "Le service de contact n'est pas configuré." },
+                { error: "Le service de contact est temporairement indisponible." },
                 { status: 503 }
             )
         }
