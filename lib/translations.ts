@@ -5,129 +5,207 @@ export const translations = {
     nav: {
       home: "Home",
       about: "About",
-      skills: "Skills",
+      skills: "Expertise",
       projects: "Projects",
       experience: "Experience",
       contact: "Contact",
     },
+    common: {
+      skipToContent: "Skip to content",
+      mainNavigation: "Main navigation",
+      openMenu: "Open menu",
+      closeMenu: "Close menu",
+      switchToLight: "Switch to light theme",
+      switchToDark: "Switch to dark theme",
+      backToTop: "Back to top",
+      language: "Language",
+    },
     hero: {
-      role: "Full Stack Developer",
-      name: "Aristide GBOHAIDA",
+      role: "Node.js Backend Developer",
+      name: "Aristide GBOHAÏDA",
       description:
-        "I build accessible, pixel-perfect digital experiences for the web. Crafting elegant solutions to complex problems with clean, maintainable code.",
+        "I design and build structured backend applications, with a particular focus on business logic, security, and maintainability.",
       viewProjects: "View Projects",
-      contactMe: "Contact Me",
-      typingTexts: ["Full Stack Developer", "React Specialist", "UI/UX Enthusiast", "Problem Solver"],
+      contactMe: "Get in Touch",
       downloadCV: "Download CV",
+      domains: ["Backend & Architecture", "REST APIs", "Databases", "Security & Quality"],
     },
     about: {
-      label: "About Me",
-      title: "Passionate about crafting digital experiences",
-      p1: "I'm a full stack developer with 1+ years of experience building web applications that are both beautiful and functional. My journey started with a curiosity about how things work, which led me to pursue a degree in Computer Science.",
-      p2: "Currently, I specialize in building modern web applications using React, Node.js, and cloud technologies. I'm particularly passionate about creating accessible interfaces and writing clean, maintainable code.",
-      p3: "When I'm not coding, you'll find me exploring new technologies, contributing to open-source projects, or sharing knowledge through technical writing.",
-      cleanCode: "Clean Code Advocate",
-      cleanCodeDesc: "Writing readable, maintainable code that stands the test of time and scales with your business.",
-      problemSolver: "Problem Solver",
-      problemSolverDesc:
-        "Turning complex business requirements into elegant technical solutions that deliver real value.",
-      teamPlayer: "Team Player",
-      teamPlayerDesc: "Collaborating effectively with cross-functional teams to deliver exceptional results.",
+      label: "About",
+      title: "Backend engineering with a focus on structure",
+      p1: "I'm a backend developer focused on Node.js and Express. I turn functional requirements into organized backend solutions, favouring a modular architecture, a clear separation of responsibilities, and explicit business rules.",
+      p2: "I work with relational (PostgreSQL) and document (MongoDB) databases, designing data models that reflect business logic. I treat authentication, authorization, input validation, and error handling as first-class concerns.",
+      p3: "I value modularity, business consistency, security, and maintainability. I pay particular attention to readable, reusable, and evolvable code.",
+      values: [
+        {
+          title: "Modularity",
+          description: "Components organized around precise responsibilities.",
+        },
+        {
+          title: "Business consistency",
+          description: "Explicit rules and controlled operations.",
+        },
+        {
+          title: "Security",
+          description: "Input validation and access control.",
+        },
+        {
+          title: "Maintainability",
+          description: "Readable, reusable, and evolvable code.",
+        },
+      ],
     },
     skills: {
-      label: "Tech Stack",
-      title: "Skills & Technologies",
-      frontend: "Frontend",
-      backend: "Backend",
-      tools: "Tools",
+      label: "Expertise",
+      title: "Expertise & Tech Stack",
+      description:
+        "Skills organized by domain, with the technologies and concepts I actually work with.",
+      domains: [
+        {
+          title: "Backend & Architecture",
+          description:
+            "Building server-side applications, REST APIs, and business logic with Node.js and Express.",
+          items: [
+            "Node.js & Express",
+            "REST APIs",
+            "Modular services",
+            "Business logic",
+            "Separation of concerns",
+          ],
+        },
+        {
+          title: "Databases",
+          description:
+            "Designing data models, managing persistence, and keeping data consistent across relational and document databases.",
+          items: ["PostgreSQL", "MongoDB", "Prisma", "Mongoose", "Data modeling"],
+        },
+        {
+          title: "Security & Quality",
+          description:
+            "Implementing authentication, authorization, validation, and robust error handling.",
+          items: [
+            "Authentication",
+            "Authorization",
+            "Input validation",
+            "Error handling",
+            "Transactions",
+          ],
+        },
+        {
+          title: "Tools & Environment",
+          description:
+            "Version control, API testing, and a reliable development environment.",
+          items: ["Git", "GitHub", "Linux", "Postman"],
+        },
+      ],
     },
     projects: {
-      label: "Portfolio",
-      title: "Featured Projects",
-      liveDemo: "Live Demo",
-      code: "Code",
-      showMore: "Show More",
-      showLess: "Show Less",
+      label: "Projects",
+      title: "Selected projects",
+      description:
+        "Backend work presented with its context, my role, and the technical contributions involved.",
+      viewCaseStudy: "View case study",
+      backToProjects: "Back to projects",
+      overview: "Overview",
+      context: "Context",
+      role: "Role",
+      contributions: "Role & contributions",
+      stack: "Stack",
+      note: "Note",
       items: [
         {
-          title: "E-Commerce Platform",
+          slug: "medical-tracking-platform",
+          title: "Medical Tracking Platform",
+          category: "Academic · Final project",
+          summary:
+            "A patient tracking platform for people with chronic kidney disease, built as a final training project in a pair.",
           description:
-            "All-in-one shop management solution (Monorepo). Features an analytics dashboard, transaction management, customer credit tracking, and a modern interface.",
+            "The project covers patient tracking and the data needed to support it. I was responsible for the backend: APIs, business logic, and persistence.",
+          context: "Final training project (defence), developed in a pair.",
+          role: "Backend design and development",
+          contributions: [
+            "Designed and developed the APIs.",
+            "Implemented the business logic.",
+            "Handled data persistence.",
+            "Integrated the database.",
+          ],
+          stack: ["Node.js", "Express", "MongoDB", "Mongoose", "JavaScript"],
+          note: "No public demo or repository link was provided.",
         },
         {
-          title: "Focus Task Manager",
+          slug: "ecommerce-financial-management",
+          title: "E-commerce Financial Management",
+          category: "Client · Team project",
+          summary:
+            "A financial management application built by a team for a company in the e-commerce sector.",
           description:
-            "Productivity-centric task manager with a built-in focus timer. Features an intuitive task queue, dark mode support, and local data persistence.",
-        },
-        {
-          title: "Linkly - URL Shortener",
-          description:
-            "Smart URL shortener. Transforms long URLs into short links, tracks clicks in real-time, and manages link history.",
-        },
-        {
-          title: "CapEmploi - Job Application Tracker",
-          description:
-            "A smart and modern web application designed to help job seekers organize their applications, track application status, and automate follow-ups via an email notification system.",
-        },
-        {
-          title: "Social Media App",
-          description:
-            "A modern social networking platform with real-time messaging, story sharing, and interactive user profiles.",
-        },
-        {
-          title: "Fitness Tracker",
-          description:
-            "A health and fitness application for tracking workouts, nutrition logs, and visualizing progress over time.",
-        },
-        {
-          title: "Recipe Finder",
-          description:
-            "A culinary application helping users discover recipes based on available ingredients and dietary preferences.",
-        },
-        {
-          title: "Weather Dashboard",
-          description:
-            "A real-time weather forecasting tool with interactive maps, severe weather alerts, and location-based data.",
+            "A team project for an e-commerce company, covering server-side features and data management.",
+          context: "Team project carried out for a company in the e-commerce sector.",
+          role: "Backend design and development",
+          contributions: [
+            "Developed APIs and server-side features.",
+            "Implemented the business logic.",
+            "Managed data and persistence operations.",
+            "Integrated the backend with the application features.",
+          ],
+          stack: ["Node.js", "Express", "MongoDB", "Mongoose", "JavaScript"],
+          note: "Client project. No private code, secrets, or user data are exposed.",
         },
       ],
     },
     experience: {
-      label: "Career",
-      title: "Work Experience",
+      label: "Experience",
+      title: "Professional experience",
       items: [
         {
-          title: "Backend Development Intern",
-          company: "RightCom",
-          period: "July – Aug 2024",
+          title: "Backend Contributor",
+          company: "Ebulletin",
+          subtitle: "HR Management Platform",
+          period: "",
           description:
-            "Developed backend services for a corporate client management interface and a family management app using Node.js/Express. Implemented RESTful APIs and MongoDB databases.",
+            "Contributed to the backend development of a platform serving web and mobile applications, covering company, employee, and HR process management.",
+          contributions: [
+            "Authentication and access rights management.",
+            "Company, record, and employee management.",
+            "Leave and absence management.",
+            "Data validation and business rules.",
+            "Service and repository organization.",
+            "Document management and external integrations.",
+            "APIs for web and mobile applications.",
+          ],
+          tech: ["Node.js", "Express", "PostgreSQL", "Prisma", "JavaScript"],
+          note: "Professional project hosted in the company's GitHub organization.",
         },
       ],
     },
     contact: {
-      label: "Get In Touch",
-      title: "Let's Work Together",
+      label: "Get in touch",
+      title: "Let's work together",
       description:
-        "Have a project in mind or just want to chat? Feel free to reach out. I'm always open to discussing new opportunities.",
+        "Open to conversations about Node.js, backend development, software architecture and engineering best practices. Feel free to get in touch.",
       email: "Email",
       location: "Location",
-      locationValue: "Abomey-Calavi",
+      locationValue: "Abomey-Calavi, Benin",
       connect: "Connect with me",
       name: "Name",
-      namePlaceholder: "John Doe",
+      namePlaceholder: "Your name",
       emailLabel: "Email",
-      emailPlaceholder: "john@example.com",
+      emailPlaceholder: "you@example.com",
       subject: "Subject",
       subjectPlaceholder: "Project inquiry",
       message: "Message",
       messagePlaceholder: "Tell me about your project...",
-      send: "Send Message",
+      send: "Send message",
       sending: "Sending...",
-      successMessage: "Message sent successfully! I'll get back to you soon.",
+      successMessage: "Message sent successfully. I'll get back to you soon.",
       errorMessage: "Something went wrong. Please try again.",
     },
     footer: {
+      tagline: "Node.js Backend Developer",
       rights: "All rights reserved.",
+      navigation: "Navigation",
+      connect: "Connect",
+      builtWith: "Built with Next.js, Tailwind CSS and MongoDB.",
     },
     pwa: {
       installTitle: "Install Portfolio",
@@ -141,130 +219,207 @@ export const translations = {
     nav: {
       home: "Accueil",
       about: "À propos",
-      skills: "Compétences",
+      skills: "Expertise",
       projects: "Projets",
       experience: "Expérience",
       contact: "Contact",
     },
+    common: {
+      skipToContent: "Aller au contenu",
+      mainNavigation: "Navigation principale",
+      openMenu: "Ouvrir le menu",
+      closeMenu: "Fermer le menu",
+      switchToLight: "Activer le thème clair",
+      switchToDark: "Activer le thème sombre",
+      backToTop: "Retour en haut",
+      language: "Langue",
+    },
     hero: {
-      role: "Développeur Full Stack",
-      name: "Aristide GBOHAIDA",
+      role: "Développeur Backend Node.js",
+      name: "Aristide GBOHAÏDA",
       description:
-        "Je crée des expériences numériques accessibles et pixel-perfect pour le web. Je conçois des solutions élégantes à des problèmes complexes avec un code propre et maintenable.",
+        "Je conçois et développe des applications backend structurées, avec une attention particulière portée à la logique métier, à la sécurité et à la maintenabilité.",
       viewProjects: "Voir les projets",
       contactMe: "Me contacter",
-      typingTexts: ["Développeur Full Stack", "Specialiste API REST", "Passionné UI/UX", "Résolveur de Problèmes"],
       downloadCV: "Télécharger CV",
+      domains: ["Backend & Architecture", "APIs REST", "Bases de données", "Sécurité & Qualité"],
     },
     about: {
       label: "À propos",
-      title: "Passionné par la création d'expériences numériques",
-      p1: "Je suis développeur full stack avec 1+ d'expérience dans la création d'applications web à la fois belles et fonctionnelles. Mon parcours a commencé par une curiosité sur le fonctionnement des choses, ce qui m'a conduit à poursuivre un diplôme en informatique.",
-      p2: "Actuellement, je me spécialise dans la création d'applications web modernes utilisant React, Node.js et les technologies cloud. Je suis particulièrement passionné par la création d'interfaces accessibles et l'écriture de code propre et maintenable.",
-      p3: "Quand je ne code pas, vous me trouverez en train d'explorer de nouvelles technologies, de contribuer à des projets open-source ou de partager mes connaissances à travers l'écriture technique.",
-      cleanCode: "Adepte du Code Propre",
-      cleanCodeDesc: "Écrire du code lisible et maintenable qui résiste au temps et évolue avec votre entreprise.",
-      problemSolver: "Résolveur de Problèmes",
-      problemSolverDesc:
-        "Transformer des exigences métier complexes en solutions techniques élégantes qui apportent une réelle valeur.",
-      teamPlayer: "Joueur d'Équipe",
-      teamPlayerDesc:
-        "Collaborer efficacement avec des équipes pluridisciplinaires pour obtenir des résultats exceptionnels.",
+      title: "Ingénierie backend centrée sur la structure",
+      p1: "Je suis développeur backend orienté Node.js et Express. Je transforme les besoins fonctionnels en solutions backend organisées, en privilégiant une architecture modulaire, une séparation claire des responsabilités et des règles métier explicites.",
+      p2: "Je travaille avec des bases relationnelles (PostgreSQL) et documentaires (MongoDB), en concevant des modèles de données qui reflètent la logique métier. J'intègre l'authentification, l'autorisation, la validation des données et la gestion des erreurs comme des préoccupations de premier ordre.",
+      p3: "Je privilégie la modularité, la cohérence métier, la sécurité et la maintenabilité. J'accorde une attention particulière à un code lisible, réutilisable et évolutif.",
+      values: [
+        {
+          title: "Modularité",
+          description: "Composants organisés autour de responsabilités précises.",
+        },
+        {
+          title: "Cohérence métier",
+          description: "Règles explicites et opérations contrôlées.",
+        },
+        {
+          title: "Sécurité",
+          description: "Validation des entrées et contrôle des accès.",
+        },
+        {
+          title: "Maintenabilité",
+          description: "Code lisible, réutilisable et évolutif.",
+        },
+      ],
     },
     skills: {
-      label: "Stack Technique",
-      title: "Compétences & Technologies",
-      frontend: "Frontend",
-      backend: "Backend",
-      tools: "Outils",
+      label: "Expertise",
+      title: "Expertise & Stack technique",
+      description:
+        "Compétences organisées par domaine, avec les technologies et concepts réellement pratiqués.",
+      domains: [
+        {
+          title: "Backend & Architecture",
+          description:
+            "Développement d'applications serveur, d'APIs REST et de la logique métier avec Node.js et Express.",
+          items: [
+            "Node.js & Express",
+            "APIs REST",
+            "Services modulaires",
+            "Logique métier",
+            "Séparation des responsabilités",
+          ],
+        },
+        {
+          title: "Bases de données",
+          description:
+            "Conception de modèles de données, gestion de la persistance et cohérence des données sur bases relationnelles et documentaires.",
+          items: ["PostgreSQL", "MongoDB", "Prisma", "Mongoose", "Modélisation des données"],
+        },
+        {
+          title: "Sécurité & Qualité",
+          description:
+            "Implémentation de l'authentification, de l'autorisation, de la validation et d'une gestion robuste des erreurs.",
+          items: [
+            "Authentification",
+            "Autorisation",
+            "Validation des données",
+            "Gestion des erreurs",
+            "Transactions",
+          ],
+        },
+        {
+          title: "Outils & Environnement",
+          description:
+            "Contrôle de version, test d'API et environnement de développement fiable.",
+          items: ["Git", "GitHub", "Linux", "Postman"],
+        },
+      ],
     },
     projects: {
-      label: "Portfolio",
-      title: "Projets en Vedette",
-      liveDemo: "Démo",
-      code: "Code",
-      showMore: "Voir plus",
-      showLess: "Voir moins",
+      label: "Projets",
+      title: "Projets sélectionnés",
+      description:
+        "Des projets backend présentés avec leur contexte, mon rôle et les contributions techniques associées.",
+      viewCaseStudy: "Voir l'étude de cas",
+      backToProjects: "Retour aux projets",
+      overview: "Aperçu",
+      context: "Contexte",
+      role: "Rôle",
+      contributions: "Rôle & contributions",
+      stack: "Stack",
+      note: "Note",
       items: [
         {
-          title: "Plateforme E-Commerce",
+          slug: "medical-tracking-platform",
+          title: "Plateforme de suivi médical",
+          category: "Académique · Projet de fin de formation",
+          summary:
+            "Une plateforme de suivi de patients atteints d'insuffisance rénale, réalisée en binôme comme projet de fin de formation.",
           description:
-            "Solution de gestion de boutique tout-en-un (Monorepo). Intègre un tableau de bord analytique, la gestion des transactions, le suivi des crédits clients et une interface moderne.",
+            "Le projet couvre le suivi des patients et les données associées. J'étais responsable du backend : APIs, logique métier et persistance.",
+          context: "Projet de soutenance de fin de formation, réalisé en binôme.",
+          role: "Conception et développement du backend",
+          contributions: [
+            "Conception et développement des APIs.",
+            "Implémentation de la logique métier.",
+            "Gestion et persistance des données.",
+            "Intégration avec la base de données.",
+          ],
+          stack: ["Node.js", "Express", "MongoDB", "Mongoose", "JavaScript"],
+          note: "Aucun lien de démo ou de dépôt public n'a été fourni.",
         },
         {
-          title: "Focus Task Manager",
+          slug: "ecommerce-financial-management",
+          title: "Gestion financière e-commerce",
+          category: "Client · Projet d'équipe",
+          summary:
+            "Une application de gestion financière réalisée en équipe pour une entreprise du secteur e-commerce.",
           description:
-            "Gestionnaire de tâches axé sur la productivité avec minuteur de concentration. Inclut une file d'attente intuitive, un mode sombre et la persistance locale des données.",
-        },
-        {
-          title: "Linkly - Raccourcisseur d'URLs",
-          description:
-            "Raccourcisseur d'URLs intelligent. Transforme les longues URLs en liens courts, suit les clics en temps réel et gère l'historique des liens.",
-        },
-        {
-          title: "CapEmploi - Suivi de Candidatures",
-          description:
-            "Une application web intelligente et moderne conçue pour aider les chercheurs d'emploi à organiser leurs candidatures, suivre l'état de leurs postulations, et automatiser les relances via un système de notifications par email.",
-        },
-        {
-          title: "Application Réseau Social",
-          description:
-            "Une plateforme de réseau social moderne avec messagerie instantanée, partage de stories et profils utilisateurs interactifs.",
-        },
-        {
-          title: "Suivi de Fitness",
-          description:
-            "Une application de santé et fitness pour le suivi des entraînements, journaux de nutrition et visualisation des progrès.",
-        },
-        {
-          title: "Recherche de Recettes",
-          description:
-            "Une application culinaire aidant les utilisateurs à découvrir des recettes basées sur les ingrédients disponibles et préférences.",
-        },
-        {
-          title: "Tableau de Bord Météo",
-          description:
-            "Un outil de prévisions météo en temps réel avec cartes interactives, alertes météo et données basées sur la localisation.",
+            "Projet d'équipe pour une entreprise e-commerce, couvrant les fonctionnalités serveur et la gestion des données.",
+          context: "Projet d'équipe réalisé pour une entreprise du secteur e-commerce.",
+          role: "Conception et développement du backend",
+          contributions: [
+            "Développement des APIs et des fonctionnalités serveur.",
+            "Implémentation de la logique métier.",
+            "Gestion des données et des opérations de persistance.",
+            "Intégration du backend avec les fonctionnalités de l'application.",
+          ],
+          stack: ["Node.js", "Express", "MongoDB", "Mongoose", "JavaScript"],
+          note: "Projet client. Aucun code privé, secret ou donnée utilisateur n'est exposé.",
         },
       ],
     },
     experience: {
-      label: "Carrière",
-      title: "Expérience Professionnelle",
+      label: "Expérience",
+      title: "Expérience professionnelle",
       items: [
         {
-          title: "Stagiaire en Développement Backend",
-          company: "RightCom",
-          period: "Juil. – Août 2024",
+          title: "Contributeur Backend",
+          company: "Ebulletin",
+          subtitle: "Plateforme de gestion RH",
+          period: "",
           description:
-            "Développement backend pour une interface de gestion de clientèle entreprise et une application familiale avec Node.js/Express. Implémentation d'APIs RESTful et de bases de données MongoDB.",
+            "Contribution au développement backend d'une plateforme destinée aux applications web et mobile, couvrant la gestion des entreprises, des employés et des processus RH.",
+          contributions: [
+            "Authentification et gestion des droits d'accès.",
+            "Gestion des entreprises, dossiers et employés.",
+            "Gestion des congés et des absences.",
+            "Validation des données et règles métier.",
+            "Organisation des services et repositories.",
+            "Gestion des documents et intégrations externes.",
+            "APIs destinées aux applications web et mobile.",
+          ],
+          tech: ["Node.js", "Express", "PostgreSQL", "Prisma", "JavaScript"],
+          note: "Projet professionnel hébergé dans l'organisation GitHub de l'entreprise.",
         },
       ],
     },
     contact: {
-      label: "Me Contacter",
-      title: "Travaillons Ensemble",
+      label: "Contact",
+      title: "Travaillons ensemble",
       description:
-        "Vous avez un projet en tête ou souhaitez simplement discuter ? N'hésitez pas à me contacter. Je suis toujours ouvert à discuter de nouvelles opportunités.",
+        "Ouvert aux échanges autour de Node.js, du développement backend, de l'architecture logicielle et des bonnes pratiques d'ingénierie. N'hésitez pas à me contacter.",
       email: "Email",
       location: "Localisation",
-      locationValue: "Abomey-Calavi",
+      locationValue: "Abomey-Calavi, Bénin",
       connect: "Me suivre",
       name: "Nom",
-      namePlaceholder: "Jean Dupont",
+      namePlaceholder: "Votre nom",
       emailLabel: "Email",
-      emailPlaceholder: "jean@exemple.com",
+      emailPlaceholder: "vous@exemple.com",
       subject: "Sujet",
       subjectPlaceholder: "Demande de projet",
       message: "Message",
       messagePlaceholder: "Parlez-moi de votre projet...",
-      send: "Envoyer",
+      send: "Envoyer le message",
       sending: "Envoi en cours...",
-      successMessage: "Message envoyé avec succès ! Je vous répondrai bientôt.",
+      successMessage: "Message envoyé avec succès. Je vous répondrai bientôt.",
       errorMessage: "Une erreur est survenue. Veuillez réessayer.",
     },
     footer: {
+      tagline: "Développeur Backend Node.js",
       rights: "Tous droits réservés.",
+      navigation: "Navigation",
+      connect: "Liens",
+      builtWith: "Développé avec Next.js, Tailwind CSS et MongoDB.",
     },
     pwa: {
       installTitle: "Installer le Portfolio",

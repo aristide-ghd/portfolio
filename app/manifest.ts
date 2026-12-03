@@ -2,10 +2,12 @@ import type { MetadataRoute } from "next"
 
 export default function manifest(): MetadataRoute.Manifest {
     return {
-        name: "Aristide GBOHAIDA | Portfolio",
+        name: "Aristide GBOHAÏDA | Portfolio",
         short_name: "AG Portfolio",
-        description: "Professional portfolio of Aristide GBOHAIDA - Full Stack Developer",
+        description: "Portfolio of Aristide GBOHAÏDA - Node.js Backend Developer",
+        lang: "en",
         start_url: "/",
+        scope: "/",
         display: "standalone",
         background_color: "#0f172a",
         theme_color: "#0f172a",

@@ -4,7 +4,22 @@ import Message from "@/models/Message"
 import { Resend } from "resend"
 import { z } from "zod"
 
-const resend = new Resend(process.env.RESEND_API_KEY)
+const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null
+const storageEnabled = Boolean(process.env.MONGODB_URI)
+
+function escapeHtml(value: string) {
+    return value.replace(
+        /[&<>"']/g,
+        (char) =>
+            ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+            })[char]!
+    )
+}
 
 // Basic Rate Limiting
 const rateLimitMap = new Map<string, { count: number; lastReset: number }>()
@@ -42,7 +57,6 @@ export async function POST(req: Request) {
             rateLimitMap.set(ip, { count: 1, lastReset: now })
         }
 
-        await dbConnect()
         const body = await req.json()
 
         // Validation Zod
@@ -58,26 +72,41 @@ export async function POST(req: Request) {
 
         // Honeypot check: If bot filled the hidden field, return fake success
         if (website) {
-            console.log("Bot detected via honeypot")
             return NextResponse.json({ message: "Message envoyé avec succès" }, { status: 201 })
         }
 
-        const newMessage = new Message({
-            name,
-            email,
-            subject,
-            message,
-        })
+        const safeName = escapeHtml(name)
+        const safeEmail = escapeHtml(email)
+        const safeSubject = escapeHtml(subject)
+        const safeMessage = escapeHtml(message)
 
-        await newMessage.save()
+        if (!storageEnabled && !resend) {
+            return NextResponse.json(
+                { error: "Le service de contact n'est pas configuré." },
+                { status: 503 }
+            )
+        }
+
+        if (storageEnabled) {
+            await dbConnect()
+            const newMessage = new Message({
+                name,
+                email,
+                subject,
+                message,
+            })
+
+            await newMessage.save()
+        }
 
         // Send email via Resend
-        if (process.env.RESEND_API_KEY) {
+        let emailSent = false
+        if (resend) {
             try {
                 await resend.emails.send({
                     from: "Portfolio <onboarding@resend.dev>",
                     to: "aristidegbohaida@gmail.com",
-                    subject: `Nouveau message: ${subject}`,
+                    subject: `Nouveau message: ${subject.replace(/[\r\n]+/g, " ")}`,
                     html: `
                         <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; background-color: #ffffff;">
                             <div style="background-color: #0f172a; padding: 24px; text-align: center;">
@@ -88,17 +117,17 @@ export async function POST(req: Request) {
                                 <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 24px 0;">
                                 <div style="margin-bottom: 16px;">
                                     <p style="margin: 0; font-weight: bold; color: #1e293b;">Expéditeur</p>
-                                    <p style="margin: 4px 0; color: #475569;">${name} (${email})</p>
+                                    <p style="margin: 4px 0; color: #475569;">${safeName} (${safeEmail})</p>
                                 </div>
                                 <div style="margin-bottom: 16px;">
                                     <p style="margin: 0; font-weight: bold; color: #1e293b;">Sujet</p>
-                                    <p style="margin: 4px 0; color: #475569;">${subject}</p>
+                                    <p style="margin: 4px 0; color: #475569;">${safeSubject}</p>
                                 </div>
                                 <div style="margin-bottom: 24px;">
                                     <p style="margin: 0; font-weight: bold; color: #1e293b;">Message</p>
-                                    <div style="margin: 8px 0; padding: 16px; background-color: #f8fafc; border-radius: 6px; color: #334155; line-height: 1.5; white-space: pre-wrap;">${message}</div>
+                                    <div style="margin: 8px 0; padding: 16px; background-color: #f8fafc; border-radius: 6px; color: #334155; line-height: 1.5; white-space: pre-wrap;">${safeMessage}</div>
                                 </div>
-                                <a href="mailto:${email}" style="display: inline-block; background-color: #3b82f6; color: #ffffff; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: bold;">Répondre par email</a>
+                                <a href="mailto:${safeEmail}" style="display: inline-block; background-color: #3b82f6; color: #ffffff; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: bold;">Répondre par email</a>
                             </div>
                             <div style="background-color: #f1f5f9; padding: 16px; text-align: center; font-size: 12px; color: #64748b;">
                                 Envoyé depuis votre portfolio personnel.
@@ -106,9 +135,17 @@ export async function POST(req: Request) {
                         </div>
                     `,
                 })
+                emailSent = true
             } catch (emailError) {
                 console.error("Failed to send email:", emailError)
             }
+        }
+
+        if (!storageEnabled && !emailSent) {
+            return NextResponse.json(
+                { error: "L'envoi du message a échoué. Veuillez réessayer." },
+                { status: 502 }
+            )
         }
 
         return NextResponse.json({ message: "Message envoyé avec succès" }, { status: 201 })

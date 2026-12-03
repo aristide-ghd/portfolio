@@ -9,19 +9,42 @@ import { Footer } from "@/components/footer"
 import { ScrollProgress } from "@/components/scroll-progress"
 import { BackToTop } from "@/components/back-to-top"
 
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Aristide GBOHAÏDA",
+  jobTitle: "Node.js Backend Developer",
+  email: "mailto:aristidegbohaida@gmail.com",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Abomey-Calavi",
+    addressCountry: "BJ",
+  },
+  sameAs: [
+    "https://github.com/aristide-ghd",
+    "https://www.linkedin.com/in/aristide-gbohaida",
+  ],
+}
+
 export default function HomePage() {
   return (
-    <main className="min-h-screen overflow-x-hidden">
+    <div className="min-h-screen overflow-x-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+      />
       <ScrollProgress />
       <Navbar />
-      <HeroSection />
-      <AboutSection />
-      <SkillsSection />
-      <ProjectsSection />
-      <ExperienceSection />
-      <ContactSection />
+      <main id="main-content" tabIndex={-1} className="outline-none">
+        <HeroSection />
+        <AboutSection />
+        <SkillsSection />
+        <ProjectsSection />
+        <ExperienceSection />
+        <ContactSection />
+      </main>
       <Footer />
       <BackToTop />
-    </main>
+    </div>
   )
 }
